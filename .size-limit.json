@@ -1,0 +1,37 @@
+[
+  {
+    "name": "core facade (esm)",
+    "path": "dist/index.js",
+    "import": "{ analyze }",
+    "limit": "6 KB"
+  },
+  {
+    "name": "exponential model (esm)",
+    "path": "dist/exponential/index.js",
+    "import": "{ ExponentialSurvival }",
+    "limit": "2.5 KB"
+  },
+  {
+    "name": "weibull model (esm)",
+    "path": "dist/weibull/index.js",
+    "import": "{ WeibullSurvival }",
+    "limit": "3.5 KB"
+  },
+  {
+    "name": "predict (esm)",
+    "path": "dist/predict/index.js",
+    "import": "{ forecast }",
+    "limit": "1.5 KB"
+  },
+  {
+    "name": "edge barrel (esm)",
+    "path": "dist/edge/index.js",
+    "limit": "9 KB"
+  },
+  {
+    "name": "node entry (esm)",
+    "path": "dist/node/index.js",
+    "limit": "10 KB",
+    "ignore": ["fs", "path", "node:fs", "node:path"]
+  }
+]

@@ -1,0 +1,157 @@
+{
+  "name": "@takk/bayespredicts",
+  "version": "1.0.0",
+  "description": "BayesPredicts: Bayesian survival analysis for predictive maintenance of agents and infrastructure. Feed lifecycle events (start, stop, failure, still-running) and get calibrated time-to-failure forecasts with credible intervals, so you restart a component before it dies instead of after. A zero-runtime-dependency, TypeScript-first reliability layer for Massive Intelligence (IM) infrastructure and non-human entities, with a fully conjugate Gamma-Exponential model, a Weibull aging model with right-censored-data support, posterior-predictive time-to-failure and residual-life prediction, a cost-aware restart advisor, per-cohort estimation, a tamper-evident audit trail, and a node-free core that runs in Node, edge runtimes, and the browser, with optional peers @takk/keymesh and @takk/modelchain.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "David C Cavalcante <davcavalcante@proton.me> (https://takk.ag)",
+  "homepage": "https://github.com/davccavalcante/bayespredicts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davccavalcante/bayespredicts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/davccavalcante/bayespredicts/issues"
+  },
+  "keywords": [
+    "survival-analysis",
+    "weibull",
+    "predictive-maintenance",
+    "reliability-engineering",
+    "time-to-failure",
+    "mtbf",
+    "hazard-rate",
+    "censored-data",
+    "bayesian",
+    "conjugate-prior",
+    "sre",
+    "observability",
+    "mcp",
+    "edge",
+    "llm",
+    "nodejs",
+    "zero-dependency",
+    "typescript"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.34.1",
+  "bin": {
+    "bayespredicts": "./dist/cli/index.js"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./survival": {
+      "import": { "types": "./dist/survival/index.d.ts", "default": "./dist/survival/index.js" },
+      "require": { "types": "./dist/survival/index.d.cts", "default": "./dist/survival/index.cjs" }
+    },
+    "./gamma": {
+      "import": { "types": "./dist/gamma/index.d.ts", "default": "./dist/gamma/index.js" },
+      "require": { "types": "./dist/gamma/index.d.cts", "default": "./dist/gamma/index.cjs" }
+    },
+    "./exponential": {
+      "import": { "types": "./dist/exponential/index.d.ts", "default": "./dist/exponential/index.js" },
+      "require": { "types": "./dist/exponential/index.d.cts", "default": "./dist/exponential/index.cjs" }
+    },
+    "./weibull": {
+      "import": { "types": "./dist/weibull/index.d.ts", "default": "./dist/weibull/index.js" },
+      "require": { "types": "./dist/weibull/index.d.cts", "default": "./dist/weibull/index.cjs" }
+    },
+    "./events": {
+      "import": { "types": "./dist/events/index.d.ts", "default": "./dist/events/index.js" },
+      "require": { "types": "./dist/events/index.d.cts", "default": "./dist/events/index.cjs" }
+    },
+    "./predict": {
+      "import": { "types": "./dist/predict/index.d.ts", "default": "./dist/predict/index.js" },
+      "require": { "types": "./dist/predict/index.d.cts", "default": "./dist/predict/index.cjs" }
+    },
+    "./advisor": {
+      "import": { "types": "./dist/advisor/index.d.ts", "default": "./dist/advisor/index.js" },
+      "require": { "types": "./dist/advisor/index.d.cts", "default": "./dist/advisor/index.cjs" }
+    },
+    "./cohort": {
+      "import": { "types": "./dist/cohort/index.d.ts", "default": "./dist/cohort/index.js" },
+      "require": { "types": "./dist/cohort/index.d.cts", "default": "./dist/cohort/index.cjs" }
+    },
+    "./calculator": {
+      "import": { "types": "./dist/calculator/index.d.ts", "default": "./dist/calculator/index.js" },
+      "require": { "types": "./dist/calculator/index.d.cts", "default": "./dist/calculator/index.cjs" }
+    },
+    "./adapter": {
+      "import": { "types": "./dist/adapter/index.d.ts", "default": "./dist/adapter/index.js" },
+      "require": { "types": "./dist/adapter/index.d.cts", "default": "./dist/adapter/index.cjs" }
+    },
+    "./audit": {
+      "import": { "types": "./dist/audit/index.d.ts", "default": "./dist/audit/index.js" },
+      "require": { "types": "./dist/audit/index.d.cts", "default": "./dist/audit/index.cjs" }
+    },
+    "./node": {
+      "import": { "types": "./dist/node/index.d.ts", "default": "./dist/node/index.js" },
+      "require": { "types": "./dist/node/index.d.cts", "default": "./dist/node/index.cjs" }
+    },
+    "./edge": {
+      "import": { "types": "./dist/edge/index.d.ts", "default": "./dist/edge/index.js" },
+      "require": { "types": "./dist/edge/index.d.cts", "default": "./dist/edge/index.cjs" }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "clean": "rm -rf dist coverage .tsbuildinfo",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src tests",
+    "lint:fix": "biome check --write src tests",
+    "format": "biome format --write src tests",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "publint": "publint",
+    "attw": "attw --pack --ignore-rules=no-resolution",
+    "size": "size-limit",
+    "smoke:dist": "node scripts/smoke-dist.mjs",
+    "prepack": "pnpm run build",
+    "verify": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run smoke:dist && pnpm run publint"
+  },
+  "peerDependencies": {
+    "@takk/keymesh": "^1.0.0",
+    "@takk/modelchain": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@takk/keymesh": { "optional": true },
+    "@takk/modelchain": { "optional": true }
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.4",
+    "@biomejs/biome": "^2.5.1",
+    "@size-limit/preset-small-lib": "^12.1.0",
+    "@types/node": "^26.0.0",
+    "@vitest/coverage-v8": "^4.1.9",
+    "publint": "^0.3.21",
+    "size-limit": "^12.1.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
